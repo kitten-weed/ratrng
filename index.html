@@ -81,6 +81,7 @@
 </style>
 </head>
 <body>
+<div id="tut-overlay"><div id="tut-text">RATRNG</div><div id="tut-tap">[ CLICK TO START ]</div></div>
   <div id="stage-wrapper">
     <div id="crt-viewport">
       <canvas id="gl-canvas"></canvas>
@@ -4119,6 +4120,7 @@ saveState(); syncHUD();
 });
 
 
+
 const tutEl = document.getElementById('tut-overlay');
 const tutTxt = document.getElementById('tut-text');
 const tutTap = document.getElementById('tut-tap');
@@ -4127,12 +4129,6 @@ let tutDone = false;
 try { tutDone = localStorage.getItem('ratrng_tut_done') === '1'; } catch (_) {}
 if (tutEl && tutTxt && !tutDone) {
   let started = false, cutIdx = 0, cutTimer = null;
-  if (!document.getElementById('tut-emblem')) {
-    const emb = document.createElement('pre');
-    emb.id = 'tut-emblem';
-    emb.textContent = '  /\\_/\\   [ RATRNG // 5D.RING0 ]\n ( o_o )  ======================\n  > ^ <   1 / 1,000,000,000';
-    tutEl.insertBefore(emb, tutTxt);
-  }
   tutTxt.textContent = 'RATRNG';
   if (tutTap) tutTap.textContent = '[ CLICK TO START ]';
   tutEl.classList.add('open');
@@ -4147,10 +4143,10 @@ if (tutEl && tutTxt && !tutDone) {
     AudioEngine.playBoop(320 + i * 95);
     setTimeout(() => {
       tutTxt.textContent = CUT_LINES[i];
-      if (tutTap) tutTap.textContent = (i < CUT_LINES.length - 1) ? '[ TAP TO ADVANCE ]' : '[ ENTER VOID ]';
+      if (tutTap) tutTap.textContent = '';
       tutTxt.classList.remove('glitch');
-      cutTimer = setTimeout(() => { cutIdx = i + 1; showSlide(cutIdx); }, 1650);
-    }, 200);
+      cutTimer = setTimeout(() => { cutIdx = i + 1; showSlide(cutIdx); }, 1500);
+    }, 180);
   }
 
   tutEl.addEventListener('click', (e) => {
@@ -4167,7 +4163,6 @@ if (tutEl && tutTxt && !tutDone) {
   });
 }
 
-
 window.addEventListener('load', () => {
 resize();
 requestAnimationFrame(animate);
@@ -4175,7 +4170,5 @@ requestAnimationFrame(animate);
 })();
 </script>
 
-<a href="https://www.paypal.com/paypalme/impayingrose" target="_blank" rel="noopener noreferrer" style="position:fixed;bottom:4px;left:8px;z-index:25;font-size:9px;color:rgba(244,246,250,0.38);text-decoration:none;letter-spacing:0.08em;">♥ tip jar</a>
-<div id="tut-overlay"><div id="tut-text">//HACK FOR ITEMS</div><div id="tut-tap">(tap)</div></div>
 </body>
 </html>
