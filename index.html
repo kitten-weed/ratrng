@@ -827,6 +827,58 @@ const MUTATIONS = [
 { name: 'CORRUPTED',  mult: 12, chance: 0.012 },
 { name: 'PATAPHYSIC', mult: 25, chance: 0.004 }
 ];
+
+const QUIP_TIERS = [
+  [
+    ['[OK]', 'git commit -m "fix" // broke staging'],
+    ['>', 'spent 4h debugging a missing ;'],
+    ['[INFO]', '0 warnings (deleted the tests)'],
+    ['>', 'works on my thinkpad (lid closed)'],
+    ['//', 'TODO: refactor before git blame'],
+    ['>', '"quick 5 min sync" (day 2)'],
+    ['[OK]', 'npm audit: 412 crit (closed tab)'],
+    ['>', 'pushed .env to main, prayed'],
+    ['[INFO]', 'ssh into prod // forgot why'],
+    ['>', 'restarted docker, fixed my life'],
+    ['//', 'saved as final_final_v9_real.txt'],
+    ['>', 'cat walked on kb & got root']
+  ],
+  [
+    ['[WARN]', 'bro i am literally compiling'],
+    ['>', 'stop clicking me i am in vim'],
+    ['[WARN]', 'you are blocking my event loop'],
+    ['//', 'file a jira ticket to poke me'],
+    ['[WARN]', 'coffee.dll missing, continuing'],
+    ['>', 'moved your mouse to /dev/null'],
+    ['[WARN]', 'rate-limiting your attention span'],
+    ['>', 'have u tried logging off']
+  ],
+  [
+    ['[ERR]', 'E_TOO_MANY_BOOPS (0x420)'],
+    ['>', 'nice APM, still 0 PRs merged'],
+    ['$', 'chmod 000 user_hands'],
+    ['[ERR]', '429: please go touch /dev/grass'],
+    ['>', 'rewrote your backend in bash'],
+    ['//', 'cursor activity logged to HR'],
+    ['[ERR]', 'your stack trace is embarrassing']
+  ],
+  [
+    ['[CRIT]', 'SEGFAULT (core dumped on ego)'],
+    ['$', 'rm -rf /your/patience'],
+    ['[CRIT]', 'replaced prod .env with rat.txt'],
+    ['>', 'pid 1: go outside for 5 mins'],
+    ['[ERR]', '418 i am a teapot. leave.'],
+    ['>', 'ratio + L + unindexed query'],
+    ['[CRIT]', 'killing your tty... (jk) (unless)']
+  ]
+];
+let tapRage = 0;
+let lastTapAt = 0;
+let quipLife = 0;
+let quipMaxLife = 3.2;
+let currentQuip = ['[OK]', 'booted // 0 bugs (unverified)'];
+let currentQuipTier = 0;
+
 const FOOTSTEP_POOL = [
 { w: 4, t: 'deep dream' }, { w: 4, t: 'missing socks' }, { w: 4, t: 'golden halos' },
 { w: 3, t: 'cold airlocks' }, { w: 3, t: 'well-adjusted' }, { w: 3, t: 'sentient soul' },
@@ -1945,6 +1997,85 @@ const gearPrism = makeThickPart(new THREE.OctahedronGeometry(0.20, 0), MAT.groun
 gearPrism.position.set(0.72, 0.72, 0.32);
 gearPrism.visible = false;
 headGroup.add(gearPrism);
+
+const headQuipCv = document.createElement('canvas');
+headQuipCv.width = 768; headQuipCv.height = 128;
+const headQuipCtx = headQuipCv.getContext('2d');
+const headQuipTex = new THREE.CanvasTexture(headQuipCv);
+headQuipTex.minFilter = THREE.NearestFilter;
+headQuipTex.magFilter = THREE.NearestFilter;
+const headQuipMat = new THREE.SpriteMaterial({ map: headQuipTex, transparent: true, opacity: 0.96, depthTest: false });
+const headQuipSprite = new THREE.Sprite(headQuipMat);
+headQuipSprite.position.set(0, 1.72, 0.12);
+headQuipSprite.scale.set(4.1, 0.68, 1);
+headQuipSprite.renderOrder = 25;
+headGroup.add(headQuipSprite);
+
+function paintHeadQuip(tag, msg, tier) {
+  const ctx = headQuipCtx, W = headQuipCv.width, H = headQuipCv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.imageSmoothingEnabled = false;
+  const tagColors = {
+    '[OK]': '#4dff9e',
+    '[INFO]': '#7ef9ff',
+    '>': '#4dff9e',
+    '//': '#8b93a6',
+    '$': '#f5c542',
+    '[WARN]': '#f5c542',
+    '[ERR]': '#ff4d63',
+    '[CRIT]': '#ff1e38'
+  };
+  const tCol = tagColors[tag] || '#4dff9e';
+  ctx.font = '700 22px "Courier New", monospace';
+  const prefix = tag + ' ';
+  const commentIdx = msg.indexOf(' // ');
+  const mainPart = commentIdx >= 0 ? msg.slice(0, commentIdx) : msg;
+  const commentPart = commentIdx >= 0 ? msg.slice(commentIdx) : '';
+
+  const wPref = ctx.measureText(prefix).width;
+  const wMain = ctx.measureText(mainPart).width;
+  const wComm = commentPart ? ctx.measureText(commentPart).width : 0;
+  const totalW = wPref + wMain + wComm;
+  let tx = Math.max(12, Math.round((W - totalW) * 0.5));
+  const ty = Math.round(H * 0.55);
+
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+
+  // Pure borderless terminal stdout text with crisp 2px ink shadow (zero clunky box/UI chrome!)
+  function drawSeg(txt, col) {
+    ctx.fillStyle = '#050608';
+    ctx.fillText(txt, tx + 2, ty + 2);
+    ctx.fillText(txt, tx - 1, ty);
+    ctx.fillStyle = col;
+    ctx.fillText(txt, tx, ty);
+    tx += ctx.measureText(txt).width;
+  }
+  drawSeg(prefix, tCol);
+  drawSeg(mainPart, (tier >= 3) ? '#ff99a8' : '#eef1f6');
+  if (commentPart) drawSeg(commentPart, '#7e8799');
+  headQuipTex.needsUpdate = true;
+}
+
+function triggerHeadQuip(fromTap) {
+  const now = performance.now() * 0.001;
+  if (fromTap) {
+    if (now - lastTapAt > 5.0) tapRage = Math.max(0, tapRage - 6);
+    tapRage += 1;
+    lastTapAt = now;
+  }
+  const tier = tapRage >= 20 ? 3 : (tapRage >= 10 ? 2 : (tapRage >= 4 ? 1 : 0));
+  const pool = QUIP_TIERS[tier];
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  currentQuip = pick;
+  currentQuipTier = tier;
+  quipMaxLife = fromTap ? 3.8 : 4.6;
+  quipLife = quipMaxLife;
+  paintHeadQuip(pick[0], pick[1], tier);
+  headQuipSprite.visible = true;
+}
+paintHeadQuip(currentQuip[0], currentQuip[1], 0);
+
 const gearCursor = makeAsciiBillboard('[>]', 58, 140, 96, 0.9, 0.6);
 gearCursor.position.set(1.05, 0.95, 0.25);
 gearCursor.visible = false;
@@ -2546,7 +2677,7 @@ armR.rotation.x = s * 0.42;
 if (Math.floor(journey.stepAccum / Math.PI) !== journey.stepIdx) {
 journey.stepIdx = Math.floor(journey.stepAccum / Math.PI);
 AudioEngine.playStep(journey.stepIdx % 2 === 0);
-spawnAsciiTrail(dollRig.position.x, dollRig.position.y, dollRig.position.z, pace * 0.85);
+// walking text moved above head
 if (isGearEquipped('antenna') && Math.random() < 0.08) {
 const rl = ROAD_LOOT[Math.floor(Math.random() * ROAD_LOOT.length)];
 state.roadLoot[rl.id] = (state.roadLoot[rl.id] || 0) + 1;
@@ -3533,6 +3664,7 @@ AudioEngine.setMuted(muted);
 if (!muted) AudioEngine.ensure();
 });
 canvas.addEventListener('pointerup', () => {
+  triggerHeadQuip(true);
 AudioEngine.ensure();
 if (state.mode === 'CHEST') {
 if (campLoop.phase === 'WALK') { campLoop.dollX = Math.min(CHEST_X, campLoop.dollX + 0.34); AudioEngine.playStep(true); }
@@ -3542,7 +3674,7 @@ else if (campLoop.phase === 'REST') { campLoop.t += 0.65; AudioEngine.playBoop(3
 journey.remainingSec = Math.max(0.2, journey.remainingSec - 2.5);
 journey.eventZ += 2.2;
 state.distance += 2.0;
-spawnAsciiTrail(dollRig.position.x, dollRig.position.y, dollRig.position.z, 2.2);
+// tap text moved above head
 AudioEngine.playStep(true);
 syncHUD();
 syncTopTitleBanner();
@@ -3681,7 +3813,22 @@ nextEventAtSec = 0;
 triggerRandomEvent();
 }
 }
-renderer.render(scene, camera);
+
+  if (quipLife > 0) {
+    quipLife -= dt;
+    const pop = Math.min(1, (quipMaxLife - quipLife) * 9);
+    const sc = 0.85 + 0.15 * Math.sin(pop * Math.PI * 0.5);
+    const jitterX = currentQuipTier >= 3 ? (Math.random() - 0.5) * 0.04 : 0;
+    headQuipSprite.position.set(jitterX, 1.72 + Math.sin(t * 2.6) * 0.04, 0.12);
+    headQuipSprite.scale.set(4.1 * sc, 0.68 * sc, 1);
+    headQuipMat.opacity = Math.min(0.98, Math.max(0.15, quipLife * 1.4));
+  } else {
+    if (tapRage > 0 && t - lastTapAt > 5.0) tapRage = Math.max(0, tapRage - 1);
+    if (Math.random() < dt * 0.28) triggerHeadQuip(false);
+    else headQuipMat.opacity = 0.0;
+  }
+
+  renderer.render(scene, camera);
 }
 let titleTapCount = 0;
 let keyBuf = '';
