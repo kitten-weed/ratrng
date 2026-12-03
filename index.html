@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>RATRNG // RC2 // 5D.RING0</title>
   <meta name="theme-color" content="#0a0b0e" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&family=Share+Tech+Mono&family=Silkscreen:wght@700&family=VT323&display=swap" />
-  
   <script src="./vendor/three.min.js"></script>
   <style>:root{--ground:#0a0b0e;--mid:#282c34;--accent:#f4f6fa;--signal:#a1a8b8;--red:#ff1e38;--font-ui:'Press Start 2P','Courier New',monospace;}*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}html,body{width:100%;height:100%;background-color:var(--ground);color:var(--accent);font-family:var(--font-ui);font-weight:900;-webkit-font-smoothing:none;-moz-osx-font-smoothing:grayscale;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:manipulation;overscroll-behavior:none;}#stage-wrapper{position:relative;width:100vw;height:100vh;max-width:100vw;max-height:100vh;background-color:var(--ground);overflow:hidden;display:flex;flex-direction:column;border:3px solid var(--accent);transition:box-shadow 0.18s linear;}#stage-wrapper.fever-on{border-left-color:var(--red);border-right-color:var(--red);box-shadow:inset 0 0 28px rgba(255,30,56,0.34);}#overclock-wrap{position:absolute;top:68px;left:8px;right:8px;height:7px;border:1px solid var(--mid);background:rgba(10,11,14,0.85);z-index:21;pointer-events:none;}#overclock-fill{height:100%;width:0%;background:var(--red);transition:width 0.12s linear;}#swarm-pill{position:absolute;top:80px;left:10px;z-index:25;background:transparent;color:var(--red);border:none;font-family:var(--font-ui);font-size:10px;font-weight:900;padding:3px 4px;cursor:pointer;letter-spacing:0.04em;text-shadow:2px 2px 0 #000;}#swarm-pill.locked{color:var(--signal);opacity:0.65;}#swarm-pill.open{color:var(--accent);text-shadow:2px 2px 0 var(--red);}#swarm-canvas{width:100%;height:152px;display:block;border:2px solid var(--red);background:#050608;image-rendering:pixelated;margin-bottom:6px;}.swarm-stats{display:flex;justify-content:space-between;font-size:8px;color:var(--accent);border:1px solid var(--mid);padding:4px 6px;margin-bottom:6px;background:rgba(255,30,56,0.08);}.swarm-stats b{color:var(--red);}#sys-pill{position:absolute;top:80px;right:46px;z-index:25;background:transparent;color:var(--red);border:none;font-family:var(--font-ui);font-size:10px;font-weight:900;padding:3px 4px;cursor:pointer;letter-spacing:0.04em;text-shadow:2px 2px 0 #000;}#btn-mute{position:absolute;top:76px;right:10px;z-index:25;background:transparent;border:none;color:var(--accent);font-family:var(--font-ui);font-size:20px;font-weight:900;padding:2px 4px;cursor:pointer;line-height:1;text-shadow:2px 2px 0 var(--red),3px 3px 0 #000;}#btn-mute.open{color:var(--red);text-shadow:2px 2px 0 var(--accent),3px 3px 0 #000;}#sys-pill:hover,#sys-pill.open{background:var(--red);color:var(--ground);}#fever-badge{position:absolute;top:80px;left:50%;transform:translateX(-50%);z-index:24;background:var(--red);color:var(--ground);font-size:9px;font-weight:900;padding:2px 7px;letter-spacing:0.06em;display:none;pointer-events:none;}#stage-wrapper.fever-on #fever-badge{display:block;}#phase-label,#meta-line{background:rgba(10,11,14,0.86);padding:2px 5px;border:1px solid rgba(244,246,250,0.16);}#giant-overlay{background:radial-gradient(ellipse at center,rgba(10,11,14,0.82) 0%,rgba(10,11,14,0) 76%);padding:4px 6px;}#event-modal{position:absolute;top:58px;bottom:68px;left:50%;transform:translateX(-50%);width:min(calc(100% - 20px),520px);z-index:60;background:rgba(10,11,14,0.96);border:3px solid var(--red);box-shadow:0 0 0 3px var(--ground),0 0 24px rgba(255,30,56,0.35);display:none;flex-direction:column;justify-content:space-between;padding:12px 10px;gap:8px;}#event-modal.open{display:flex;}#ev-kicker{font-size:8px;color:var(--red);letter-spacing:0.08em;border-bottom:2px solid var(--red);padding-bottom:5px;}#ev-ascii{font-family:'Courier New',monospace;font-size:13px;line-height:1.15;color:var(--accent);text-align:center;white-space:pre;padding:6px 0;border:1px dashed var(--mid);background:rgba(255,30,56,0.06);}#ev-prompt{font-size:10px;line-height:1.55;color:var(--accent);}#ev-choices{display:flex;flex-direction:column;gap:6px;}.ev-btn{width:100%;text-align:left;background:var(--ground);color:var(--accent);border:2px solid var(--accent);font-family:var(--font-ui);font-size:9px;line-height:1.45;padding:8px 8px;cursor:pointer;}.ev-btn:hover,.ev-btn:active{background:var(--red);color:var(--ground);border-color:var(--red);}.gear-slots-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px;}.tag-ascii-badge{display:inline-block;padding:3px 6px;border:2px solid currentColor;background:rgba(10,11,14,0.9);line-height:1.25;letter-spacing:0.02em;max-width:100%;word-break:break-word;}.daily-banner{border:2px solid var(--red);background:rgba(255,30,56,0.14);padding:6px 8px;font-size:9px;color:var(--accent);display:flex;justify-content:space-between;align-items:center;}.gear-slot{border:2px solid var(--mid);padding:5px 4px;font-size:7px;text-align:center;color:var(--signal);background:rgba(10,11,14,0.9);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.gear-slot.filled{border-color:var(--red);color:var(--accent);background:rgba(255,30,56,0.14);}.loot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px;}.loot-badge{border:1px solid var(--mid);padding:4px 5px;font-size:7px;display:flex;justify-content:space-between;color:var(--accent);background:rgba(255,255,255,0.03);}.loot-badge b{color:var(--red);}.synergy-strip{border:2px solid var(--red);background:rgba(255,30,56,0.15);color:var(--accent);font-size:8px;padding:5px 6px;margin-bottom:6px;line-height:1.45;}.gear-card{border:2px solid var(--mid);padding:7px;margin-bottom:6px;background:rgba(10,11,14,0.92);display:flex;flex-direction:column;gap:5px;}.gear-card.equipped{border-color:var(--red);box-shadow:inset 3px 0 0 var(--red);}.gear-card.craftable{border-color:var(--accent);}.gear-card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;}.gear-card-title{font-size:9px;color:var(--accent);}.gear-card-ench{font-size:7px;color:var(--red);}.gear-card-desc{font-size:7px;color:var(--signal);line-height:1.45;}.gear-req-bar{display:flex;gap:6px;flex-wrap:wrap;font-size:7px;}.req-pill{padding:2px 4px;border:1px solid var(--mid);color:var(--signal);}.req-pill.met{border-color:var(--accent);color:var(--accent);background:rgba(255,255,255,0.08);}.req-pill.miss{border-color:var(--red);color:var(--red);}.gear-card-actions{display:flex;gap:5px;justify-content:flex-end;}#crt-viewport{position:relative;flex:1;width:100%;min-height:0;overflow:hidden;}canvas#gl-canvas{display:block;width:100%;height:100%;cursor:pointer;}#crt-scanlines{pointer-events:none;position:absolute;inset:0;z-index:10;opacity:0.11;background-image:repeating-linear-gradient( to bottom,var(--ground) 0px,var(--ground) 1px,transparent 1px,transparent 2px );}#crt-tear{pointer-events:none;position:absolute;left:0;width:100%;height:4px;top:38%;background-color:var(--red);opacity:0;z-index:11;}#crt-vignette{pointer-events:none;position:absolute;inset:0;z-index:12;background:radial-gradient( circle at 50% 52%,transparent 56%,rgba(8,9,12,0.72) 100% );}#hud-top{position:absolute;top:4px;left:8px;right:8px;z-index:15;pointer-events:none;display:flex;flex-direction:column;}#hud-row-1{display:flex;align-items:flex-start;justify-content:space-between;line-height:0.84;}#title-mark{font-size:48px;letter-spacing:-0.04em;color:var(--accent);text-shadow:3px 3px 0 var(--ground),6px 6px 0 var(--signal);}#essence-readout{font-size:36px;letter-spacing:-0.04em;color:var(--signal);text-shadow:3px 3px 0 var(--ground),5px 5px 0 var(--accent);}#hud-row-2{display:flex;align-items:center;justify-content:space-between;font-size:15px;letter-spacing:0.01em;color:var(--signal);border-top:4px solid var(--accent);padding-top:3px;margin-top:4px;text-shadow:2px 2px 0 var(--ground);}#palette-pill{position:absolute;top:94px;right:8px;z-index:18;display:none;background-color:var(--ground);color:var(--signal);border:3px solid var(--signal);font-family:var(--font-ui);font-weight:900;font-size:16px;padding:5px 8px;cursor:pointer;text-shadow:2px 2px 0 var(--ground);}#palette-pill.unlocked{display:block;}#font-pill{position:absolute;top:94px;left:8px;z-index:18;display:none;background-color:var(--ground);color:var(--accent);border:3px solid var(--accent);font-family:var(--font-ui);font-weight:900;font-size:14px;padding:5px 8px;cursor:pointer;text-shadow:2px 2px 0 var(--ground);}#font-pill.unlocked{display:block;}#giant-overlay{position:absolute;top:12.5%;left:0;right:0;z-index:14;pointer-events:none;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 4px;}#head-title-text{font-size:clamp(18px,3vw,26px);line-height:1.12;letter-spacing:0.01em;color:var(--accent);text-shadow:2px 2px 0 var(--ground),4px 4px 0 var(--signal);word-break:break-word;text-transform:uppercase;}#head-title-text.rare{color:var(--signal);text-shadow:2px 2px 0 var(--ground),4px 4px 0 var(--accent);}#head-title-odds{font-size:12px;line-height:1.1;letter-spacing:0.04em;color:var(--signal);text-shadow:2px 2px 0 var(--ground);margin-top:3px;}#leg-bar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),660px);z-index:17;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}#leg-bar.hidden{display:none;}.leg-chip{background-color:rgba(10,11,14,0.88);color:var(--accent);border:3px solid var(--accent);font-family:var(--font-ui);font-weight:900;font-size:16px;line-height:1.1;padding:8px 2px;cursor:pointer;text-shadow:2px 2px 0 var(--signal);}.leg-chip.active{background-color:var(--signal);color:var(--ground);border-color:var(--signal);text-shadow:none;}#pull-toast{position:absolute;top:calc(12.5% + 56px);left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),430px);z-index:20;pointer-events:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;opacity:0;transition:opacity 0.18s ease;background-color:rgba(10,11,14,0.95);border:2px solid var(--red);padding:6px 10px;box-shadow:0 4px 16px rgba(0,0,0,0.65);}#pull-toast.visible{opacity:1;}#pull-title{font-size:12px;line-height:1.25;color:var(--accent);text-shadow:none;letter-spacing:0.02em;}#pull-sub{font-family:'Share Tech Mono','Courier New',monospace;font-size:12px;line-height:1.3;letter-spacing:0.02em;color:var(--accent);opacity:0.86;}#bottom-dock{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),660px);z-index:22;background:transparent;border:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 2px;pointer-events:none;}#dock-right-stack{display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:auto;}.dock-btn{background:transparent;color:var(--accent);border:none;font-family:var(--font-ui);font-weight:900;font-size:clamp(13px,2vw,17px);line-height:1.05;padding:2px 4px;cursor:pointer;text-transform:uppercase;position:relative;white-space:nowrap;text-shadow:2px 2px 0 var(--red),4px 4px 0 #000;pointer-events:auto;transition:transform 0.08s linear;}.dock-btn:hover,.dock-btn:active,.dock-btn.open{color:var(--red);text-shadow:2px 2px 0 var(--accent),4px 4px 0 #000;transform:translate(1px,1px);}.dock-btn.signal{font-size:clamp(24px,4.2vw,34px);color:var(--accent);letter-spacing:-0.02em;padding:4px 2px;text-shadow:2px 2px 0 #000,4px 4px 0 var(--red),6px 6px 0 var(--red),8px 8px 0 #000;}.dock-btn.signal:hover,.dock-btn.signal:active,.dock-btn.signal.open{color:var(--red);text-shadow:2px 2px 0 #000,4px 4px 0 var(--accent),6px 6px 0 #000;transform:translate(2px,2px);}#heart-val,.dock-dot{color:var(--red);}.dock-dot{display:none;width:8px;height:8px;background:var(--red);position:absolute;top:50%;left:-13px;transform:translateY(-50%);box-shadow:1px 1px 0 #000;}.dock-btn.has-new .dock-dot{display:block;}.leg-chip.active{border-color:var(--red) !important;background:var(--red) !important;color:var(--ground) !important;}#pull-toast{border-color:var(--red) !important;}#drawer{position:absolute;left:50%;transform:translateX(-50%);width:min(calc(100% - 12px),560px);bottom:68px;max-height:66%;z-index:25;background-color:var(--ground);border:4px solid var(--signal);display:none;flex-direction:column;padding:10px;gap:8px;}#drawer.open{display:flex;}#drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--accent);padding-bottom:6px;}#drawer-title{font-size:26px;line-height:1.0;text-shadow:2px 2px 0 var(--signal);}#drawer-close{background-color:var(--ground);color:var(--signal);border:3px solid var(--signal);font-family:var(--font-ui);font-weight:900;font-size:26px;padding:2px 12px;cursor:pointer;}#drawer-tabs{display:flex;gap:6px;flex-wrap:wrap;}.dtab-btn{background-color:var(--ground);color:var(--accent);border:2px solid var(--accent);font-family:var(--font-ui);font-weight:900;font-size:11px;padding:5px 8px;cursor:pointer;}.dtab-btn.active{background-color:var(--signal);color:var(--ground);border-color:var(--signal);}.dtab-btn.locked-tab{opacity:0.4;border-style:dashed;}#pity-bar{position:absolute;top:132px;left:8px;z-index:16;display:none;background-color:var(--ground);border:2px solid var(--signal);padding:3px 7px;font-size:10px;color:var(--signal);pointer-events:none;}#pity-bar.unlocked{display:block;}#pot-active-pill{position:absolute;top:132px;right:8px;z-index:16;display:none;background-color:var(--signal);color:var(--ground);border:2px solid var(--signal);padding:3px 7px;font-size:10px;pointer-events:none;}#pot-active-pill.active{display:block;}#drawer-body{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px;}.upg-row{display:flex;align-items:center;justify-content:space-between;border:2px solid var(--accent);padding:8px 10px;gap:8px;}.upg-row.equipped{border:3px solid var(--signal);}.upg-row.locked{border-style:dashed;opacity:0.52;}.upg-info{display:flex;flex-direction:column;gap:2px;min-width:0;}.upg-name{font-size:17px;line-height:1.1;color:var(--accent);text-shadow:2px 2px 0 var(--signal);}.upg-row.equipped .upg-name{color:var(--signal);text-shadow:2px 2px 0 var(--accent);}.upg-desc{font-size:12px;line-height:1.25;color:var(--signal);}.upg-btn{background-color:var(--ground);color:var(--signal);border:3px solid var(--signal);font-family:var(--font-ui);font-weight:900;font-size:17px;padding:6px 9px;cursor:pointer;flex-shrink:0;}.upg-btn.active{background-color:var(--signal);color:var(--ground);}#tut-overlay{position:fixed;inset:0;z-index:999;background:#000;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;cursor:pointer;gap:22px;}#tut-overlay.open{display:flex;}#tut-text{font-family:var(--font-ui);font-size:clamp(22px,5.2vw,42px);line-height:1.35;color:#fff;letter-spacing:0.02em;max-width:760px;text-shadow:3px 3px 0 var(--red);}#tut-tap{font-family:'Share Tech Mono','Courier New',monospace;font-size:14px;color:#888;letter-spacing:0.12em;}
 
@@ -106,6 +104,81 @@
 .pr-kicker, .pr-eq { font-size: 13px !important; font-weight: 700 !important; }
 .pr-name { font-size: 17px !important; font-weight: 800 !important; }
 
+
+/* === RATRNG v1.3.0: Unified System Monospace, Left-Rail HUD, Atmospheric Intro & De-Noise === */
+:root {
+  --font-ui: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace !important;
+}
+body, button, input, div, span {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace !important;
+}
+/* Clean top bar: keep ONLY title-mark, essence, phase & mute across top; zero clutter */
+#hud-top {
+  padding: 12px 16px 6px !important;
+  background: linear-gradient(180deg, rgba(10,11,14,0.82) 0%, rgba(10,11,14,0.0) 100%) !important;
+}
+#title-mark { font-size: clamp(22px, 3.2vw, 30px) !important; letter-spacing: 0.14em !important; font-weight: 800 !important; }
+#essence-readout { font-size: clamp(20px, 2.8vw, 26px) !important; font-weight: 800 !important; color: var(--accent) !important; }
+#hud-row-2 { font-size: 13px !important; opacity: 0.85 !important; letter-spacing: 0.06em !important; margin-top: 2px !important; }
+#btn-mute { top: 12px !important; right: 16px !important; font-size: 16px !important; opacity: 0.78 !important; }
+
+/* Move secondary HUD controls into a clean vertical LEFT-SIDE RAIL (uses open left space!) */
+#swarm-pill, #sys-pill, #palette-pill, #font-pill, #pity-bar, #fever-badge, #pot-active-pill {
+  left: 14px !important;
+  right: auto !important;
+  transform: none !important;
+  text-align: left !important;
+  width: auto !important;
+  min-width: 108px !important;
+  background: rgba(10, 11, 14, 0.76) !important;
+  border: 1px solid rgba(161, 168, 184, 0.34) !important;
+  border-radius: 2px !important;
+  padding: 5px 9px !important;
+  font-size: 12px !important;
+  letter-spacing: 0.08em !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+#swarm-pill      { top: 82px  !important; color: #4dff9e !important; border-color: rgba(77, 255, 158, 0.45) !important; }
+#palette-pill    { top: 116px !important; color: var(--accent) !important; }
+#font-pill       { top: 150px !important; color: var(--signal) !important; display: none !important; } /* unified system mono! */
+#sys-pill        { top: 150px !important; color: var(--signal) !important; }
+#pity-bar        { top: 184px !important; color: var(--accent) !important; }
+#fever-badge     { top: 218px !important; color: var(--red) !important; border-color: rgba(255, 30, 56, 0.55) !important; }
+#pot-active-pill { top: 252px !important; color: #f5c542 !important; border-color: rgba(245, 197, 66, 0.45) !important; }
+
+/* Clean atmospheric intro cutscene (no extra clutter — pure CRT atmosphere & crisp pacing) */
+#tut-overlay {
+  background: radial-gradient(circle at 50% 48%, rgba(20, 22, 30, 0.96) 0%, rgba(7, 8, 11, 0.99) 72%) !important;
+  transition: opacity 0.45s ease !important;
+}
+#tut-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px);
+}
+#tut-text {
+  font-size: clamp(18px, 3.2vw, 30px) !important;
+  letter-spacing: 0.22em !important;
+  font-weight: 700 !important;
+  color: #f4f6fa !important;
+  text-shadow: 0 0 18px rgba(244, 246, 250, 0.22), 2px 0 0 rgba(255, 30, 56, 0.45) !important;
+  transition: opacity 0.28s ease, transform 0.28s ease !important;
+}
+#tut-tap {
+  font-size: 13px !important;
+  letter-spacing: 0.18em !important;
+  color: #4dff9e !important;
+  margin-top: 22px !important;
+  animation: tutPulse 1.8s ease-in-out infinite !important;
+}
+@keyframes tutPulse {
+  0%, 100% { opacity: 0.48; }
+  50% { opacity: 1.0; }
+}
+
 </style>
 </head>
 <body>
@@ -130,7 +203,7 @@
       
       <div id="overclock-wrap"><div id="overclock-fill"></div></div>
       <div id="fever-badge">REDLINE ×2.5</div>
-      <button id="swarm-pill" type="button">[SWARM]</button>
+      <button id="swarm-pill" type="button">‹ MINER</button>
       <button id="sys-pill" type="button">[SYS]</button>
       <button id="btn-mute" type="button" title="Toggle audio">♪</button>
       
@@ -296,9 +369,9 @@ const MAT = {
 paleClay: makeClayMat(0.0),
 jetBlack: makeClayMat(1.0),
 midGrey: makeClayMat(2.0),
-outDark: makeThickOutlineMat(0.0, 0.055),
-outAccent: makeThickOutlineMat(1.0, 0.062),
-outSignal: makeThickOutlineMat(2.0, 0.058),
+outDark: makeThickOutlineMat(0.0, 0.036),
+outAccent: makeThickOutlineMat(1.0, 0.040),
+outSignal: makeThickOutlineMat(2.0, 0.038),
 solidAccent: new THREE.MeshBasicMaterial({ color: PALETTES[0].a }),
 solidSignal: new THREE.MeshBasicMaterial({ color: PALETTES[0].s }),
 groundCore: new THREE.MeshBasicMaterial({
@@ -378,110 +451,159 @@ depthWrite: false
 let activePaletteIdx = 0;
 let currentFaceExpr = '';
 function drawDollFace(expr) {
-const pal = PALETTES[activePaletteIdx] || PALETTES[0];
-const key = expr + '_' + pal.id;
-if (key === currentFaceExpr) return;
-currentFaceExpr = key;
-const cG = pal.g;
-const cA = pal.a;
-const cS = pal.s;
-faceCtx.imageSmoothingEnabled = false;
-faceCtx.clearRect(0, 0, 512, 384);
-faceCtx.textAlign = 'center';
-faceCtx.textBaseline = 'middle';
-function drawAsciiRoundEye(ex, cy, wDir, mode) {
-const R = 82;
-if (mode === 'BLINK') {
-faceCtx.strokeStyle = cA;
-faceCtx.lineWidth = 18;
-faceCtx.lineCap = 'round';
-faceCtx.beginPath();
-faceCtx.moveTo(ex - R * 0.85, cy + 4);
-faceCtx.quadraticCurveTo(ex, cy + 16, ex + R * 0.85, cy + 4);
-faceCtx.stroke();
-faceCtx.strokeStyle = cA;
-faceCtx.lineWidth = 14;
-faceCtx.beginPath();
-faceCtx.moveTo(ex + wDir * (R * 0.72), cy + 4);
-faceCtx.lineTo(ex + wDir * (R + 34), cy - 22);
-faceCtx.stroke();
-return;
-}
-faceCtx.strokeStyle = cA;
-faceCtx.lineWidth = 22;
-faceCtx.beginPath();
-faceCtx.arc(ex, cy, R, 0, Math.PI * 2);
-faceCtx.stroke();
-faceCtx.save();
-faceCtx.beginPath();
-faceCtx.arc(ex, cy, R - 8, 0, Math.PI * 2);
-faceCtx.clip();
-faceCtx.fillStyle = cA;
-faceCtx.fillRect(ex - R, cy - R, R * 2, R * 2);
-faceCtx.fillStyle = cS;
-faceCtx.font = '900 18px "Courier New", monospace';
-for (let ry = cy - R; ry <= cy + R; ry += 18) {
-faceCtx.fillText('101010101010', ex, ry);
-}
-faceCtx.strokeStyle = cG;
-faceCtx.lineWidth = 10;
-faceCtx.beginPath();
-faceCtx.arc(ex, cy, R - 10, 0, Math.PI * 2);
-faceCtx.stroke();
-faceCtx.fillStyle = cG;
-const pupilR = mode === 'STRUGGLE' ? 50 : (mode === 'PROUD' ? 58 : 56);
-faceCtx.beginPath();
-faceCtx.arc(ex, cy + (mode === 'STRUGGLE' ? 4 : 6), pupilR, 0, Math.PI * 2);
-faceCtx.fill();
-if (mode === 'PROUD') {
-faceCtx.fillStyle = cA;
-faceCtx.font = '900 54px "Courier New", monospace';
-faceCtx.fillText('✦', ex, cy + 6);
-}
-faceCtx.fillStyle = cG;
-const lidCut = mode === 'TIRED' ? (cy + 10) : (mode === 'STRUGGLE' ? (cy - 6) : (cy - 18));
-faceCtx.fillRect(ex - R - 14, cy - R - 14, R * 2 + 28, lidCut - (cy - R - 14));
-faceCtx.restore();
-faceCtx.strokeStyle = cA;
-faceCtx.lineWidth = 18;
-faceCtx.lineCap = 'round';
-faceCtx.beginPath();
-faceCtx.moveTo(ex - wDir * (R + 6), lidCut + 2);
-faceCtx.lineTo(ex + wDir * (R + 46), lidCut - 26);
-faceCtx.stroke();
-faceCtx.fillStyle = cA;
-faceCtx.beginPath();
-faceCtx.moveTo(ex + wDir * (R - 6), lidCut - 2);
-faceCtx.lineTo(ex + wDir * (R + 50), lidCut - 30);
-faceCtx.lineTo(ex + wDir * (R + 12), lidCut + 18);
-faceCtx.closePath();
-faceCtx.fill();
-faceCtx.fillStyle = cA;
-faceCtx.strokeStyle = cA;
-faceCtx.lineWidth = 4;
-faceCtx.font = '900 38px "Courier New", monospace';
-const flick = wDir < 0 ? '\\' : '//';
-faceCtx.strokeText(flick, ex + wDir * (R + 30), lidCut - 36);
-faceCtx.fillText(flick, ex + wDir * (R + 30), lidCut - 36);
-}
-const mode = (expr === 'BLINK' || expr === 'STRUGGLE' || expr === 'PROUD' || expr === 'TIRED') ? expr : 'IDLE';
-drawAsciiRoundEye(146, 196, -1, mode);
-drawAsciiRoundEye(366, 196,  1, mode);
-if (mode === 'TIRED') {
-faceCtx.save();
-faceCtx.fillStyle = cA;
-faceCtx.strokeStyle = cG;
-faceCtx.lineWidth = 8;
-faceCtx.beginPath();
-faceCtx.moveTo(458, 72);
-faceCtx.quadraticCurveTo(486, 118, 458, 134);
-faceCtx.quadraticCurveTo(430, 118, 458, 72);
-faceCtx.closePath();
-faceCtx.fill();
-faceCtx.stroke();
-faceCtx.restore();
-}
-faceTex.needsUpdate = true;
+  const mode = expr || 'IDLE';
+  const cs = getComputedStyle(document.documentElement);
+  const cA = (cs.getPropertyValue('--accent') || '').trim() || '#f4f6fa';
+  const cG = (cs.getPropertyValue('--ground') || '').trim() || '#0a0b0e';
+  const cR = (cs.getPropertyValue('--red') || '').trim() || '#ff1e38';
+  const key = mode + ':' + cA + ':' + cG;
+  if (key === currentFaceExpr) return;
+  currentFaceExpr = key;
+
+  const pxCv = document.createElement('canvas');
+  pxCv.width = 128; pxCv.height = 96;
+  const p = pxCv.getContext('2d');
+  p.imageSmoothingEnabled = false;
+  p.clearRect(0, 0, 128, 96);
+
+  function drawPixelHalfMoonEye(ex, cy, side) {
+    const R = 25; // Large, unmistakable half-moon eyes!
+    const isBlink = mode === 'BLINK';
+    const lidOff = mode === 'TIRED' ? 5 : (mode === 'STRUGGLE' ? 3 : (mode === 'PROUD' ? -1 : 1));
+    const lidY = cy + lidOff;
+    p.save();
+
+    if (isBlink) {
+      p.beginPath();
+      p.arc(ex, cy, R, Math.PI, Math.PI * 2);
+      p.closePath();
+      p.fillStyle = cG;
+      p.fill();
+      p.fillStyle = cA;
+      p.beginPath();
+      p.moveTo(ex - side * (R + 2), cy - 1);
+      p.lineTo(ex + side * (R + 9), cy - 1);
+      p.lineTo(ex + side * (R + 2), cy + 4);
+      p.lineTo(ex - side * (R + 1), cy + 4);
+      p.closePath();
+      p.fill();
+      p.restore();
+      return;
+    }
+
+    // 1. Clipped round eye interior (FLAT solid fills, ZERO shading)
+    p.save();
+    p.beginPath();
+    p.arc(ex, cy, R, 0, Math.PI * 2);
+    p.clip();
+
+    // Bright white lower half-moon sclera
+    p.fillStyle = cA;
+    p.fillRect(ex - R - 2, lidY - 1, (R + 2) * 2, R + 6);
+
+    // Entirely solid black large pupil in tucked position
+    const irX = ex + side * (mode === 'PROUD' ? 0 : -2);
+    const irY = lidY + 2;
+    const irR = 14.5;
+    p.beginPath();
+    p.arc(irX, irY, irR, 0, Math.PI * 2);
+    p.fillStyle = cG;
+    p.fill();
+
+    // Flat solid black upper half-moon dome eyelid (ZERO shading)
+    p.fillStyle = cG;
+    p.fillRect(ex - R - 2, cy - R - 2, (R + 2) * 2, (lidY - (cy - R - 2)) + 1);
+
+    p.restore(); // end clip
+
+    // 2. Outer circle: HALF BLACK (upper eyelid) & HALF WHITE (lower half-moon)
+    p.lineWidth = 4.0;
+    p.strokeStyle = cA;
+    p.beginPath();
+    p.arc(ex, cy, R, 0, Math.PI);
+    p.stroke();
+    p.strokeStyle = cG;
+    p.beginPath();
+    p.arc(ex, cy, R, Math.PI, Math.PI * 2);
+    p.stroke();
+
+    // 3. Thick bold horizontal eyeliner bar + sharp tapered wing
+    p.fillStyle = cA;
+    p.beginPath();
+    p.moveTo(ex - side * (R + 2), lidY - 2);
+    p.lineTo(ex + side * (R + 9), lidY - 1);
+    p.lineTo(ex + side * (R + 2), lidY + 5);
+    p.lineTo(ex - side * (R + 1), lidY + 4);
+    p.closePath();
+    p.fill();
+
+    p.strokeStyle = cG;
+    p.lineWidth = 2.6;
+    p.beginPath();
+    p.moveTo(ex - side * (R - 1), lidY + 0.5);
+    p.lineTo(ex + side * (R + 5), lidY + 0.5);
+    p.stroke();
+
+    // Subtle crimson inner-corner pixel on PROUD drops
+    if (mode === 'PROUD') {
+      p.fillStyle = cR;
+      p.fillRect(Math.round(ex - side * (R - 4)), Math.round(lidY + 4), 3, 3);
+    }
+
+    p.restore();
+  }
+
+  drawPixelHalfMoonEye(35, 41, -1);
+  drawPixelHalfMoonEye(93, 41,  1);
+
+  // Subtle pixel blush only on PROUD
+  if (mode === 'PROUD') {
+    p.fillStyle = cR;
+    [10, 104].forEach((bx) => {
+      p.fillRect(bx, 68, 3, 3);
+      p.fillRect(bx + 4, 68, 3, 3);
+      p.fillRect(bx + 8, 68, 3, 3);
+    });
+  }
+
+  // BOLD, LARGE horizontal pixelated ':3' mouth (ALWAYS right-side up ω!)
+  p.strokeStyle = cA;
+  p.lineWidth = 6.0;
+  p.lineCap = 'round';
+  p.lineJoin = 'round';
+  p.beginPath();
+  if (mode === 'STRUGGLE') {
+    // Tighter focused ':3' (still right-side up!)
+    p.moveTo(49, 75); p.quadraticCurveTo(56.5, 87, 64, 77); p.quadraticCurveTo(71.5, 87, 79, 75);
+  } else if (mode === 'TIRED') {
+    // Soft sleepy ':3'
+    p.moveTo(50, 77); p.quadraticCurveTo(57, 85, 64, 78); p.quadraticCurveTo(71, 85, 78, 77);
+  } else if (mode === 'PROUD') {
+    // Big happy ':3'
+    p.moveTo(44, 72); p.quadraticCurveTo(54, 91, 64, 75); p.quadraticCurveTo(74, 91, 84, 72);
+  } else {
+    // Classic bold large ':3'
+    p.moveTo(46, 74); p.quadraticCurveTo(55, 89, 64, 76); p.quadraticCurveTo(73, 89, 82, 74);
+  }
+  p.stroke();
+
+  // Hard-threshold alpha so there is ZERO blurry grey anti-aliasing halo!
+  const img = p.getImageData(0, 0, 128, 96);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 120) {
+      d[i + 3] = 0;
+    } else {
+      d[i + 3] = 255;
+    }
+  }
+  p.putImageData(img, 0, 0);
+
+  // Nearest-neighbor 4x upscale onto 512x384 faceCanvas for razor-sharp pixels
+  faceCtx.imageSmoothingEnabled = false;
+  faceCtx.clearRect(0, 0, 512, 384);
+  faceCtx.drawImage(pxCv, 0, 0, 512, 384);
+  faceTex.needsUpdate = true;
 }
 const asciiChestCanvas = document.createElement('canvas');
 asciiChestCanvas.width = 256;
@@ -2204,30 +2326,52 @@ torsoGroup.add(armL, armR);
 const headGroup = new THREE.Group();
 headGroup.position.set(0, 1.16, 0);
 torsoGroup.add(headGroup);
-const headVoidMat = new THREE.MeshBasicMaterial({ map: matrixTex, transparent: true, opacity: 0.34 });
-const headVoid = new THREE.Mesh(new THREE.SphereGeometry(0.39, 14, 12), headVoidMat);
-headVoid.position.set(0, 0.36, -0.06);
+function makeCrispHairPart(geo) {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(geo, MAT.groundCore));
+  const edges = new THREE.EdgesGeometry(geo, 22);
+  g.add(new THREE.LineSegments(edges, MAT.lineAccent));
+  return g;
+}
+const headVoid = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 12), MAT.groundCore);
+headVoid.position.set(0, 0.34, -0.05);
 headGroup.add(headVoid);
-const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 0.66), faceMat);
-facePlane.position.set(0, 0.33, 0.45);
+const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(1.10, 0.84), faceMat);
+facePlane.position.set(0, 0.30, 0.42);
 headGroup.add(facePlane);
-const sweatSprite = makeAsciiBillboard('phew;;', 40, 220, 80, 1.05, 0.42);
-sweatSprite.position.set(0.72, 0.72, 0.36);
+const sweatSprite = makeAsciiBillboard('phew;;', 28, 180, 64, 0.56, 0.20);
+sweatSprite.position.set(0.48, 1.04, 0.28);
 sweatSprite.visible = false;
 headGroup.add(sweatSprite);
 const headCodeCage = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 0), MAT.wireCodeSignal);
 headCodeCage.position.set(0, 0.44, 0.04);
-headGroup.add(headCodeCage);
-const hairCap = makeThickPart(new THREE.SphereGeometry(0.48, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.54), MAT.jetBlack, MAT.outAccent, false);
-hairCap.position.set(0, 0.44, -0.02);
+headCodeCage.visible = false; headGroup.add(headCodeCage);
+// Smooth spherical hairCap (ZERO cubes!) with curved vertical outline seams hugging the dome surface!
+const hairCap = makeThickPart(new THREE.SphereGeometry(0.56, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.56), MAT.jetBlack, MAT.outAccent, false);
+hairCap.position.set(0, 0.51, 0.01);
 headGroup.add(hairCap);
+[-0.36, 0.0, 0.36].forEach((az) => {
+  const pts = [];
+  const rSeam = 0.566;
+  for (let i = 0; i <= 10; i++) {
+    const th = 0.18 + (Math.PI * 0.56 - 0.18) * (i / 10);
+    pts.push(new THREE.Vector3(
+      Math.sin(th) * Math.sin(az) * rSeam,
+      Math.cos(th) * rSeam,
+      Math.sin(th) * Math.cos(az) * rSeam
+    ));
+  }
+  const seamCurve = new THREE.CatmullRomCurve3(pts);
+  const seamMesh = new THREE.Mesh(new THREE.TubeGeometry(seamCurve, 12, 0.011, 5, false), MAT.solidAccent);
+  hairCap.add(seamMesh);
+});
 [-1, 1].forEach((s) => {
-const peak = makeThickPart(new THREE.ConeGeometry(0.28, 0.58, 4), MAT.jetBlack, MAT.outAccent, false);
-peak.position.set(s * 0.34, 0.88, -0.02);
+const peak = makeThickPart(new THREE.ConeGeometry(0.30, 0.60, 4), MAT.jetBlack, MAT.outAccent, false);
+peak.position.set(s * 0.36, 0.92, -0.02);
 peak.rotation.z = s * -0.34;
 headGroup.add(peak);
 const twinTail = new THREE.Group();
-twinTail.position.set(s * 0.52, 0.72, -0.08);
+twinTail.position.set(s * 0.56, 0.72, -0.08);
 const upperTail = makeThickPart(new THREE.CylinderGeometry(0.16, 0.24, 0.72, 4), MAT.jetBlack, MAT.outAccent, true);
 upperTail.position.set(s * 0.22, -0.28, 0);
 upperTail.rotation.z = s * 0.38;
@@ -2238,16 +2382,17 @@ twinTail.add(upperTail, lowerTail);
 headGroup.add(twinTail);
 if (s < 0) headGroup.userData.tailL = twinTail;
 else headGroup.userData.tailR = twinTail;
-const sideBang = makeThickPart(new THREE.BoxGeometry(0.20, 0.60, 0.16), MAT.jetBlack, MAT.outAccent, false);
-sideBang.position.set(s * 0.45, 0.36, 0.20);
-sideBang.rotation.z = s * -0.08;
+const sideBang = makeThickPart(new THREE.ConeGeometry(0.16, 0.80, 4), MAT.jetBlack, MAT.outAccent, false);
+sideBang.position.set(s * 0.49, 0.27, 0.26);
+sideBang.rotation.x = Math.PI;
+sideBang.rotation.z = s * 0.10;
 headGroup.add(sideBang);
 });
 const centerBang = makeThickPart(new THREE.BoxGeometry(0.26, 0.26, 0.14), MAT.jetBlack, MAT.outAccent, false);
-centerBang.position.set(0, 0.72, 0.40);
-headGroup.add(centerBang);
+centerBang.position.set(0, 0.56, 0.42);
+// centerBang removed for clean forehead silhouette
 const headBunny = new THREE.Group();
-headBunny.position.set(0, 0.98, 0.04);
+headBunny.position.set(0, 1.06, 0.04);
 headGroup.add(headBunny);
 const bHead = makeThickPart(new THREE.SphereGeometry(0.18, 12, 10), MAT.paleClay, MAT.outDark, false);
 bHead.scale.set(1.15, 0.9, 1.0);
@@ -2550,6 +2695,43 @@ if (odds >= 64)     return Math.random() < 0.5 ? 'BUNNY_GIANT' : 'BUNNY_SWAP';
 if (odds >= 32 || hasMut) return Math.random() < 0.5 ? 'HELI_TAILS' : 'TERMINAL_SMASH';
 return 'NORMAL';
 }
+
+const chestPlaqueCv = document.createElement('canvas');
+chestPlaqueCv.width = 512; chestPlaqueCv.height = 128;
+const chestPlaqueCtx = chestPlaqueCv.getContext('2d');
+const chestPlaqueTex = new THREE.CanvasTexture(chestPlaqueCv);
+chestPlaqueTex.minFilter = THREE.LinearFilter;
+chestPlaqueTex.magFilter = THREE.LinearFilter;
+function paintChestTitlePlaque(titleStr, oddsStr) {
+  const ctx = chestPlaqueCtx;
+  const cs = getComputedStyle(document.documentElement);
+  const cA = (cs.getPropertyValue('--accent') || '#f4f6fa').trim();
+  const cG = (cs.getPropertyValue('--ground') || '#0a0b0e').trim();
+  const cR = (cs.getPropertyValue('--red') || '#ff1e38').trim();
+  ctx.clearRect(0, 0, 512, 128);
+  ctx.fillStyle = cG;
+  ctx.fillRect(10, 14, 492, 100);
+  ctx.strokeStyle = cA;
+  ctx.lineWidth = 4;
+  ctx.strokeRect(12, 16, 488, 96);
+  ctx.fillStyle = cR;
+  ctx.fillRect(12, 16, 488, 10);
+  ctx.fillStyle = cA;
+  ctx.font = '700 28px ui-monospace, Menlo, Consolas, monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(titleStr || 'NEW TAG').slice(0, 24), 256, 58);
+  ctx.fillStyle = '#4dff9e';
+  ctx.font = '700 18px ui-monospace, Menlo, Consolas, monospace';
+  ctx.fillText(String(oddsStr || '[ PULLED FROM CHEST ]').slice(0, 32), 256, 94);
+  chestPlaqueTex.needsUpdate = true;
+  if (typeof chestAsciiLoot !== 'undefined' && chestAsciiLoot && chestAsciiLoot.material) {
+    chestAsciiLoot.material.map = chestPlaqueTex;
+    chestAsciiLoot.material.needsUpdate = true;
+    chestAsciiLoot.scale.set(2.45, 0.62, 1);
+  }
+}
+
 function grantChestTitle(bonusLabel, luckBoostMult) {
 let overclock = false;
 if (isGearEquipped('tesla')) {
@@ -2766,14 +2948,22 @@ campLoop.t = 0;
 }
 } else if (campLoop.phase === 'PROUD') {
 const anim = campLoop.rareAnim || 'NORMAL';
-const customDur = anim === 'NORMAL' ? proudDur : (anim === 'ECLIPSE_5D' ? 3.8 : 2.75);
+const customDur = anim === 'NORMAL' ? 2.1 : (anim === 'ECLIPSE_5D' ? 3.8 : 2.75);
 phaseLabel.textContent = anim === 'NORMAL' ? '> 200_OK :3' : ('> RARE::' + anim);
 drawDollFace('PROUD');
 campLoop.t += dt;
 const p = Math.min(1, campLoop.t / customDur);
 chestLidPivot.rotation.x = -1.18;
 chestAsciiLoot.visible = true;
-chestAsciiLoot.position.y = 1.0 + Math.sin(p * Math.PI) * 1.1;
+const pullEase = Math.min(1, p * 2.6);
+const liftArc = 1 - Math.pow(1 - pullEase, 3);
+// She pulls the title plaque straight out of the chest and holds it up cleanly for display!
+chestAsciiLoot.position.set(
+  THREE.MathUtils.lerp(0.0, -0.58, liftArc),
+  0.85 + liftArc * 1.48 + Math.sin(nowSec * 3.5) * 0.04,
+  0.35 + liftArc * 0.55
+);
+sweatSprite.visible = (p > 0.08 && p < 0.55);
 chestRig.position.set(1.06, -1.65, 0.05);
 chestRig.rotation.set(0, -0.32, 0);
 headBunny.scale.setScalar(1);
@@ -3970,6 +4160,7 @@ setTimeout(() => showToast('CRYO OFFLINE', 'PRINTED ' + offlinePrints + ' TAGS W
 }
 syncVisualGearAndTitle();
 drawDollFace('IDLE');
+window.__ratQA = { camera, dollRig, headGroup, armL, armR, drawDollFace };
 syncHUD();
 let lastTime = performance.now();
 let nextTearAt = 6.0;
@@ -4021,7 +4212,7 @@ dollBodyPivot.rotation.set(0, 0, 0);
 dollBodyPivot.scale.set(1, 1, 1);
 torsoGroup.rotation.set(0, 0, 0);
 skirtGroup.rotation.set(0, 0, 0);
-headGroup.rotation.set(0, 0, 0);
+headGroup.rotation.set(0, 0.14, -0.06);
 legL.rotation.set(0, 0, 0);
 legR.rotation.set(0, 0, 0);
 armL.rotation.set(0, 0, 0.22);
@@ -4034,9 +4225,9 @@ headBunny.position.y = 0.98 + Math.abs(Math.sin(t * 2.4)) * 0.05;
 headCodeCage.rotation.y = t * 0.65;
 headCodeCage.rotation.x = Math.sin(t * 0.5) * 0.25;
 if (faceMat.uniforms && faceMat.uniforms.uTime) faceMat.uniforms.uTime.value = t;
-facePlane.position.y = 0.33 + Math.sin(t * 5.2) * 0.012;
-facePlane.rotation.z = Math.sin(t * 3.7) * 0.028;
-facePlane.scale.set(1 + Math.sin(t * 4.4) * 0.022, 1 - Math.sin(t * 4.4) * 0.018, 1);
+facePlane.position.y = 0.30 + Math.sin(t * 2.4) * 0.005;
+facePlane.rotation.z = 0;
+facePlane.scale.set(1, 1, 1);
 gearPrism.rotation.y = t * 2.4;
 gearLensOrbit.rotation.y = t * 2.2;
 gearTeslaHalo.rotation.z = t * 1.4;
