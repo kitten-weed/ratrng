@@ -1890,6 +1890,11 @@ MAT.groundCore.color.set(pal.g);
 MAT.solidAccent.color.set(pal.a);
 MAT.solidSignal.color.set(pal.s);
 MAT.wireCodeAccent.color.set(pal.a);
+if (MAT.solidRed && pal.r) MAT.solidRed.color.set(pal.r);
+root.setProperty('--red', pal.r || '#ff1e38');
+currentFaceExpr = '';
+if (typeof drawDollFace === 'function') drawDollFace(window.__v3ExprOverride || 'CALM');
+if (window.RatV3World && window.RatV3World.syncTheme) window.RatV3World.syncTheme(pal);
 MAT.wireCodeSignal.color.set(pal.s);
 MAT.lineAccent.color.set(pal.a);
 MAT.lineSignal.color.set(pal.s);
@@ -2813,6 +2818,10 @@ const campLoop = { phase: 'WALK', t: 0, dollX: START_X, stepAccum: 0, stepIdx: 0
 function startJourneyLeg() {
 AudioEngine.ensure();
 AudioEngine.playBoop(460);
+if (state.mode === 'JOURNEY' && journey.remainingSec > 1.5) {
+  journey.remainingSec = Math.max(0.5, journey.remainingSec - 2.0);
+  return;
+}
 state.mode = 'JOURNEY';
 campGroup.visible = false;
 eventRig.visible = true;
@@ -2832,7 +2841,7 @@ journey.celebrateT = 0;
 nextEventAtSec = Math.max(6, Math.floor(spec.sec * 0.48));
 syncHUD();
 syncTopTitleBanner();
-showToast('cd /5d/hack [' + spec.label + ']', formatMMSS(spec.sec) + ' · ×' + spec.mult + ' LOOT');
+/* v6.0.2: announced cleanly in #v4-head-stream + HACK header without boxed toast overlap */
 }
 function returnToCamp(completedLeg) {
 state.mode = 'CHEST';

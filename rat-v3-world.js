@@ -1,4 +1,4 @@
-/* RATRNG v6.0.1 — Hierarchical Articulated Cyber-Cat Rig, Deep State-Driven Animation Suite, Target-Specific Sweet-Talk Hacking Stream, Extruded 3D //HACK & //PET, & Portrait Polish */
+/* RATRNG v6.0.2 — Hierarchical Articulated Cyber-Cat Rig, Deep State-Driven Animation Suite, Target-Specific Sweet-Talk Hacking Stream, Extruded 3D //HACK & //PET, & Portrait Polish */
 (function (root) {
   'use strict';
 
@@ -581,9 +581,10 @@
         sceneryGroup.add(new THREE.LineSegments(ag, wireDim));
       });
 
+      sceneryGroup.userData.wireRed = wireRed;
       return sceneryGroup;
     }
-    buildWireframeScenery();
+    const sceneryGroup = buildWireframeScenery();
 
     // ---------------------------------------------------------
     // 1. PORTRAIT-FIRST 3D CAMERA FRAMING
@@ -912,7 +913,7 @@
     // ---------------------------------------------------------
     // 5. LARGE PIXELATED TYPOGRAPHY + CHUNKY NAME-PLATED DIALOGUE BOX
     // ---------------------------------------------------------
-    /* Styles live in rat-style.css (v6.0.1) */
+    /* Styles live in rat-style.css (v6.0.2) */
 
     const hwLine = document.createElement('div');
     hwLine.id = 'hw-node-line';
@@ -999,7 +1000,7 @@
       row.innerHTML = '<span class="gt">&gt;</span>' + String(text).replace(/^>+\s*/, '').replace(/</g, '&lt;');
       headStream.appendChild(row);
       streamLines.push({ el: row, born: now });
-      while (streamLines.length > 4) {
+      while (streamLines.length > 3) {
         const drop = streamLines.shift();
         if (drop && drop.el.parentNode) drop.el.parentNode.removeChild(drop.el);
       }
@@ -1822,7 +1823,23 @@
         petDrawer.classList.toggle('open', open);
         if (open) renderPetDrawer();
       },
-      petRig, fgHudGroup, hwMeshes, setHackExpression, spawnHackSpark, nextSweetTalkLine, getActiveRngBonuses, trickPet, isExpressiveActive: () => (exprState === 'SWEET_TALK' || exprState === 'HACK' || exprState === 'CELEBRATE' || exprState === 'PHEW' || exprState === 'PET_WAVE'), getMascot: () => v5Mascot
+      petRig, fgHudGroup, hwMeshes, setHackExpression, spawnHackSpark, nextSweetTalkLine, syncTheme: (pal) => {
+        if (!pal) return;
+        const cR = new THREE.Color(pal.r || '#ff1e38');
+        const cA = new THREE.Color(pal.a || '#f4f6fa');
+        if (linkMat) linkMat.color.copy(cR);
+        if (sceneryGroup && sceneryGroup.userData && sceneryGroup.userData.wireRed) {
+          sceneryGroup.userData.wireRed.uniforms.uColor.value.copy(cR);
+        }
+        if (fgHackMesh) {
+          fgHackMesh.traverse((ch) => {
+            if (ch.isMesh && Array.isArray(ch.material) && ch.material.length >= 2) {
+              ch.material[0].color.copy(cA);
+              ch.material[1].color.copy(cR);
+            }
+          });
+        }
+      }, getActiveRngBonuses, trickPet, isExpressiveActive: () => (exprState === 'SWEET_TALK' || exprState === 'HACK' || exprState === 'CELEBRATE' || exprState === 'PHEW' || exprState === 'PET_WAVE'), getMascot: () => v5Mascot
     };
     root.RatV3World = api;
     return api;
