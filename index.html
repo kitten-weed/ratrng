@@ -2763,7 +2763,6 @@ if (Math.random() < MUTATIONS[i].chance) { mut = MUTATIONS[i]; break; }
 }
 }
 state.chestsOpened += 1;
-if (window.RatV3World) window.RatV3World.onNodeCracked({ best, isCrit, isPity, isNewBest, mut });
 state.discovered[best.id] = (state.discovered[best.id] || 0) + 1;
 const twinBonus = (isGearEquipped('sockmag') && state.chestsOpened % 3 === 2) ? 2 : 1;
 const critChance = (isGearEquipped('nullp') ? 0.25 : 0) + getRareUpgLv('u_crit') * 0.12;
@@ -2776,6 +2775,7 @@ state.rarestId = best.id;
 state.activeTitleId = best.id;
 isNewBest = true;
 }
+if (window.RatV3World) window.RatV3World.onNodeCracked({ best, isCrit, isPity, isNewBest, mut });
 const rareBias = isGearEquipped('voidc') ? 4 : 1;
 campLoop.rareAnim = pickRareAnimForOdds(best.odds * rareBias, Boolean(mut));
 state.seenAnims[campLoop.rareAnim] = true;
@@ -2841,7 +2841,7 @@ journey.celebrateT = 0;
 nextEventAtSec = Math.max(6, Math.floor(spec.sec * 0.48));
 syncHUD();
 syncTopTitleBanner();
-/* v6.0.2: announced cleanly in #v4-head-stream + HACK header without boxed toast overlap */
+/* v6.0.3: announced cleanly in #v4-head-stream + HACK header without boxed toast overlap */
 }
 function returnToCamp(completedLeg) {
 state.mode = 'CHEST';

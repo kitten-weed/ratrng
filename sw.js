@@ -1,4 +1,4 @@
-const CACHE = 'ratrng-v6.0.2';
+const CACHE = 'ratrng-v6.0.3';
 const ASSETS = [
   './', './index.html', './rat-style.css', './rat-v3-world.js',
   './rat-data.js', './rat-sim.js', './rat-ui-tty.js',
