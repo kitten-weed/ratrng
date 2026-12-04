@@ -1,0 +1,13 @@
+{
+  "name": "RATRNG",
+  "short_name": "RATRNG",
+  "description": "Cyber-cat idle hacking RNG RPG with 3D wireframe pet & sweet-talk terminal.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0b0e",
+  "theme_color": "#0a0b0e",
+  "icons": [
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
